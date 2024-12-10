@@ -1,26 +1,44 @@
+# Diabetes Risk Classification
 
+This project compares classification algorithms that predict diabetes or prediabetes risk from CDC BRFSS 2015 health survey data. It was built as a team project for CS 513, Knowledge Discovery and Data Mining.
 
-## CS 513 - Knowledge Discovery and Data Mining
+## Problem
 
-## Team: 
-Komal Wavhal
-Lilli Nappi
-Milan Girish Chandiramani
-Suraj Gangwani 
+Diabetes affects millions of people and leads to heart disease, vision loss and kidney failure. Catching it early improves outcomes and lowers the cost of care. The goal is to classify survey respondents into two groups:
 
-## Problem Statement:
-Diabetes, a prevalent chronic disease, affects millions of people worldwide and is linked to severe complications such as heart disease, vision loss, and kidney failure. Early detection of diabetes can significantly improve treatment outcomes and reduce healthcare costs. This problem can be addressed by developing predictive models to identify individuals at risk of developing diabetes or prediabetes.
+- **0**: no diabetes
+- **1**: prediabetes or diabetes
 
-The dataset from the CDC’s Behavioral Risk Factor Surveillance System (BRFSS) for 2015 contains responses from 70,692 individuals, equally split between those with diabetes or prediabetes (class 1) and those without (class 0). The dataset includes 21 feature variables related to health behaviors and conditions, providing an opportunity to build a classification model to predict diabetes risk.
+These are screening models: they flag people who should be tested.
 
-The goal of this project is to create a machine learning model that can accurately classify individuals into two categories: those at risk of diabetes (prediabetes or diabetes) and those who are not. Such a model would support early diagnosis, allowing for timely interventions to manage and potentially prevent the disease.
+## Dataset
 
-About Dataset:
-diabetes _ binary _ 5050split _ health _ indicators _ BRFSS2015.csv is a clean dataset of 70,692 survey responses to the CDC's BRFSS2015. It has an equal 50-50 split of respondents with no diabetes and with either prediabetes or diabetes. The target variable Diabetes_binary has 2 classes. 0 is for no diabetes, and 1 is for prediabetes or diabetes. This dataset has 21 feature variables and is balanced.
+[Diabetes Health Indicators (BRFSS 2015)](https://www.kaggle.com/datasets/alexteboul/diabetes-health-indicators-dataset), using the file `diabetes_binary_5050split_health_indicators_BRFSS2015.csv`:
 
+- 70,692 survey responses, split 50/50 between the two classes
+- 21 features covering health behaviors and conditions (blood pressure, cholesterol, BMI, physical activity, general health, age, income and others)
+- Target variable: `Diabetes_binary`
 
+A copy is in [`dataset/`](dataset/).
 
-Dataset 
-https://www.kaggle.com/code/chanpreetsingh07/harsirat-kaur-project-demo![image](https://github.com/user-attachments/assets/136af0a3-0c9d-49aa-9ae6-17f23aaac2f1)
+## Models
 
-<img width="378" alt="image" src="https://github.com/user-attachments/assets/4f9836d9-f178-48da-86e3-6991e7bf48b1">
+Each team member explored a different set of algorithms in their own folder:
+
+| Folder | Models |
+|---|---|
+| [`Suraj/`](Suraj/) | K-Nearest Neighbors (k sweep, chi-square feature selection) and Gaussian, Bernoulli and Multinomial Naive Bayes. See the [write-up](Suraj/README.md). |
+| [`Komal/`](Komal/) | Logistic Regression, KNN, Random Forest, XGBoost |
+| [`Lilli/`](Lilli/) | Decision Tree (CART), Random Forest |
+| [`Milan/`](Milan/) | Logistic Regression, ANN, C5.0 (entropy), and a comparison across algorithms |
+
+The final slides are in [`Diabetes_Classification_Presentation.pptx`](Diabetes_Classification_Presentation.pptx).
+
+## Getting started
+
+```bash
+pip install -r requirements.txt
+jupyter notebook
+```
+
+Then open any notebook. If a notebook can't find the CSV, point its path at `dataset/`.
